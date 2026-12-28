@@ -1,0 +1,227 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adukala AI</title>
+  <meta name="description" content="Tell Adukala AI what's in your kitchen and get Kerala and Indian recipes you can cook right now.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f5c3a'/><text x='16' y='22' font-size='17' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="./">Adukala AI</a>
+      <span class="brand-ml" lang="ml">അടുക്കള</span>
+      <nav class="main-nav" id="mainNav" aria-label="Sections" hidden>
+        <button type="button" class="nav-link on" data-view="cook">Cook</button>
+        <button type="button" class="nav-link" data-view="kitchen">My Kitchen <span class="dot-count" id="expBadge" hidden></span></button>
+        <button type="button" class="nav-link" data-view="plan">Meal Planner</button>
+        <button type="button" class="nav-link" data-view="shopping">Shopping List <span class="dot-count plain" id="shopBadge" hidden></span></button>
+        <button type="button" class="nav-link" data-view="favs">Favourites</button>
+        <button type="button" class="nav-link" data-view="history">History</button>
+      </nav>
+      <div class="user-box" id="userBox" hidden>
+        <span class="plan-badge" id="planBadge"></span>
+        <button type="button" class="btn-sm primary" id="subBtn" hidden>Subscribe</button>
+        <button type="button" class="btn-sm" id="acctBtn"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Logged out: sign up / log in -->
+  <section class="wrap auth" id="authView" hidden>
+    <div class="auth-intro">
+      <h1>Cook with what's already in your kitchen</h1>
+      <p>Type the items you have. Adukala AI shows the Kerala and Indian dishes you can make right now, and the ones that need just one or two more things.</p>
+      <ul class="points">
+        <li>Understands Malayalam, Hindi and English names</li>
+        <li>Recipes with ingredients in Malayalam and simple steps</li>
+        <li>AI Chef suggests more dishes for any combination</li>
+      </ul>
+      <p class="price-line"><b>Free for {{ trial_days }} days</b>, then ₹{{ price }} a month. Cancel anytime.</p>
+    </div>
+    <div class="auth-card">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-mode="signup" role="tab">Create account</button>
+        <button type="button" class="tab" data-mode="login" role="tab">Log in</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label class="fld" id="nameFld">Your name
+          <input id="fName" type="text" autocomplete="name" maxlength="60">
+        </label>
+        <label class="fld">Username
+          <input id="fUser" type="text" autocomplete="username" maxlength="20" autocapitalize="none" spellcheck="false" required>
+          <small>3 to 20 letters, numbers or _</small>
+        </label>
+        <label class="fld">Password
+          <input id="fPass" type="password" autocomplete="new-password" minlength="6" required>
+        </label>
+        <p class="form-msg" id="authMsg" role="alert"></p>
+        <button type="submit" class="btn" id="authSubmit">Start free trial</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Logged in: the app -->
+  <div id="appView" hidden>
+  <div class="wrap layout view" id="view-cook">
+    <aside class="panel" aria-labelledby="panelTitle">
+      <h1 id="panelTitle">What's in your kitchen?</h1>
+      <p class="sub">Add items one at a time. English, Malayalam or Hindi names all work.</p>
+
+      <div class="field" id="field">
+        <ul class="chips" id="chips" aria-label="Your items"></ul>
+        <input id="ingInput" type="text" autocomplete="off" enterkeyhint="done" maxlength="40" placeholder="Type an item and press Enter" aria-label="Add an item">
+      </div>
+
+      <div class="checks" id="checks" aria-live="polite" hidden></div>
+
+      <div class="kitchen-tools">
+        <button type="button" class="link-btn" id="useKitchenBtn">Use My Kitchen</button>
+        <button type="button" class="link-btn" id="saveKitchenBtn" hidden>Save these to My Kitchen</button>
+      </div>
+      <div class="expiry-note" id="expiryNote" hidden></div>
+
+      <label class="toggle">
+        <input type="checkbox" id="pantryToggle" checked>
+        <span class="track" aria-hidden="true"></span>
+        <span>I have salt, oil, curry leaves and everyday masalas</span>
+      </label>
+
+      <button type="button" id="findBtn" class="btn">Find recipes</button>
+      <button type="button" id="clearBtn" class="link-btn" hidden>Clear all</button>
+      <p id="formMsg" class="form-msg" role="alert"></p>
+    </aside>
+
+    <main class="results" id="results" aria-live="polite">
+      <div class="results-bar">
+        <h2 id="resultsTitle">All recipes</h2>
+        <div class="filter" role="group" aria-label="Filter dishes">
+          <button type="button" class="f-btn on" data-filter="all">All</button>
+          <button type="button" class="f-btn" data-filter="veg"><i class="vm veg"></i>Veg</button>
+          <button type="button" class="f-btn" data-filter="nonveg"><i class="vm nonveg"></i>Non-veg</button>
+        </div>
+      </div>
+      <div id="resultsBody"></div>
+    </main>
+  </div>
+
+  <!-- My Kitchen and Expiry Management -->
+  <section class="wrap view page" id="view-kitchen" hidden aria-labelledby="kitchenTitle">
+    <div class="page-head">
+      <div><h2 id="kitchenTitle">My Kitchen</h2><p class="muted">Keep a list of what's at home, with expiry dates. Items that expire soon are used first in recipes.</p></div>
+      <button type="button" class="btn-sm primary" id="cookKitchenBtn">Cook with my kitchen</button>
+    </div>
+    <form class="add-row" id="kitchenForm">
+      <input id="kitchenItem" type="text" maxlength="40" placeholder="Item, e.g. 500 g paneer or 6 mutta" aria-label="Item">
+      <label class="date-lbl">Expires on <input id="kitchenDate" type="date"></label>
+      <button type="submit" class="btn-sm primary">Add</button>
+    </form>
+    <p class="form-msg" id="kitchenMsg" role="alert"></p>
+    <div id="kitchenList"></div>
+  </section>
+
+  <!-- Meal Planner -->
+  <section class="wrap view page" id="view-plan" hidden aria-labelledby="planTitle">
+    <div class="page-head">
+      <div><h2 id="planTitle">Meal Planner</h2><p class="muted" id="planRange"></p></div>
+      <div class="head-actions">
+        <button type="button" class="btn-sm" id="planPrev" aria-label="Previous week">‹ Previous</button>
+        <button type="button" class="btn-sm" id="planToday">This week</button>
+        <button type="button" class="btn-sm" id="planNext" aria-label="Next week">Next ›</button>
+        <button type="button" class="btn-sm primary" id="planShopBtn">Add missing items to shopping list</button>
+      </div>
+    </div>
+    <div class="table-wrap"><table class="plan-grid" id="planGrid"></table></div>
+  </section>
+
+  <!-- Smart Shopping List -->
+  <section class="wrap view page" id="view-shopping" hidden aria-labelledby="shopTitle">
+    <div class="page-head">
+      <div><h2 id="shopTitle">Shopping List</h2><p class="muted">Missing items from recipes and your meal plan land here, combined. Tick them off as you shop.</p></div>
+      <div class="head-actions">
+        <button type="button" class="btn-sm" id="copyShopBtn">Copy list</button>
+        <button type="button" class="btn-sm primary" id="clearShopBtn">Clear ticked items</button>
+      </div>
+    </div>
+    <form class="add-row" id="shopForm">
+      <input id="shopItem" type="text" maxlength="60" placeholder="Add an item, e.g. 1 kg thakkali" aria-label="Item">
+      <button type="submit" class="btn-sm primary">Add</button>
+    </form>
+    <p class="form-msg" id="shopMsg" role="alert"></p>
+    <div id="shopList"></div>
+  </section>
+
+  <!-- Favourites -->
+  <section class="wrap view page" id="view-favs" hidden aria-labelledby="favTitle">
+    <div class="page-head"><div><h2 id="favTitle">Favourites</h2><p class="muted">Recipes you saved to cook again.</p></div></div>
+    <div id="favList"></div>
+  </section>
+
+  <!-- Recipe History -->
+  <section class="wrap view page" id="view-history" hidden aria-labelledby="histTitle">
+    <div class="page-head"><div><h2 id="histTitle">Recipe History</h2><p class="muted">Recipes you opened and cooked recently.</p></div></div>
+    <div id="histList"></div>
+  </section>
+  </div>
+
+  <!-- Pick a recipe for the meal planner -->
+  <dialog id="pickDlg" class="small-dlg" aria-labelledby="pickTitle">
+    <button type="button" class="close-x" data-close aria-label="Close">×</button>
+    <div class="pad">
+      <h2 id="pickTitle">Choose a recipe</h2>
+      <p class="muted" id="pickFor"></p>
+      <input type="search" id="pickSearch" class="search-in" placeholder="Search recipes" aria-label="Search recipes">
+      <div class="pick-list" id="pickList"></div>
+    </div>
+  </dialog>
+
+  <!-- Recipe view -->
+  <dialog id="dlg" aria-labelledby="dlgTitle">
+    <button type="button" class="close-x" data-close aria-label="Close">×</button>
+    <div id="dlgBody"></div>
+  </dialog>
+
+  <!-- Subscribe (dummy checkout) -->
+  <dialog id="payDlg" class="small-dlg" aria-labelledby="payTitle">
+    <button type="button" class="close-x" data-close aria-label="Close">×</button>
+    <div class="pad">
+      <p class="test-flag">Test mode. No real money is charged.</p>
+      <h2 id="payTitle">Subscribe to Adukala AI</h2>
+      <div class="plan-box">
+        <div><b>₹<span id="payPrice">{{ price }}</span></b><span> / month</span></div>
+        <small>Recipe search, AI Chef and every new recipe. Renews only when you pay again.</small>
+      </div>
+      <fieldset class="methods">
+        <legend>Pay with</legend>
+        <label><input type="radio" name="method" value="upi" checked> UPI</label>
+        <label><input type="radio" name="method" value="card"> Debit / credit card</label>
+      </fieldset>
+      <p class="order" id="payOrder"></p>
+      <p class="form-msg" id="payMsg" role="alert"></p>
+      <button type="button" class="btn" id="payBtn">Pay ₹{{ price }}</button>
+      <button type="button" class="link-btn" id="failBtn">Simulate a failed payment</button>
+    </div>
+  </dialog>
+
+  <!-- My account -->
+  <dialog id="acctDlg" class="small-dlg" aria-labelledby="acctTitle">
+    <button type="button" class="close-x" data-close aria-label="Close">×</button>
+    <div class="pad" id="acctBody"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <footer class="foot">
+    <div class="wrap">Adukala AI. Kerala and Indian home recipes. AI suggestions by Google Gemini, so check quantities and timings as you cook.</div>
+  </footer>
+
+  <script src="{% static 'js/features.js' %}"></script>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

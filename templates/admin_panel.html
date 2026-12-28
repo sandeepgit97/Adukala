@@ -1,0 +1,215 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adukala AI Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f5c3a'/><text x='16' y='22' font-size='17' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>A</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap-wide top-row">
+      <a class="brand" href="/">Adukala AI</a>
+      <span class="admin-tag">Admin</span>
+      <div class="user-box">
+        <a class="btn-sm" href="/django-admin/">Django admin</a>
+        <a class="btn-sm" href="/">Back to app</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap-wide admin-layout">
+    <nav class="side-nav" id="nav" aria-label="Admin sections" hidden>
+      <button type="button" class="side-btn on" data-tab="dashboard">Dashboard</button>
+      <button type="button" class="side-btn" data-tab="users">User Management</button>
+      <button type="button" class="side-btn" data-tab="subs">Subscription Management</button>
+      <button type="button" class="side-btn" data-tab="recipes">Recipe Management</button>
+      <button type="button" class="side-btn" data-tab="ingredients">Ingredient Management</button>
+      <button type="button" class="side-btn" data-tab="ai">AI Monitoring</button>
+      <button type="button" class="side-btn" data-tab="feedback">Feedback Management <span class="dot-count" id="fbBadge" hidden></span></button>
+      <button type="button" class="side-btn" data-tab="reports">Reports</button>
+    </nav>
+
+    <main class="admin" id="main">
+      <p class="muted" id="loading">Loading…</p>
+
+      <!-- Dashboard -->
+      <section id="tab-dashboard" hidden>
+        <h1 class="adm-title">Dashboard</h1>
+        <div class="tiles" id="tiles"></div>
+        <div class="two">
+          <div class="box"><h3>Sign-ups, last 14 days</h3><div class="bars" id="signups"></div></div>
+          <div class="box"><h3>Most searched items, last 30 days</h3><div id="topItems"></div></div>
+        </div>
+      </section>
+
+      <!-- User Management -->
+      <section id="tab-users" hidden>
+        <h1 class="adm-title">User Management</h1>
+        <div class="toolbar">
+          <input type="search" id="userSearch" placeholder="Search by name or username" aria-label="Search users">
+          <div class="filter" role="group" aria-label="Filter users" id="userFilter">
+            <button type="button" class="f-btn on" data-status="all">All</button>
+            <button type="button" class="f-btn" data-status="active">Paying</button>
+            <button type="button" class="f-btn" data-status="trial">Trial</button>
+            <button type="button" class="f-btn" data-status="expired">Expired</button>
+            <button type="button" class="f-btn" data-status="blocked">Blocked</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table class="tbl" id="usersTable"></table></div>
+      </section>
+
+      <!-- Subscription Management -->
+      <section id="tab-subs" hidden>
+        <h1 class="adm-title">Subscription Management</h1>
+        <form class="box settings-form" id="planForm">
+          <h3>Plan settings</h3>
+          <div class="form-grid">
+            <label>Monthly price (₹)<input type="number" id="planPrice" min="1" max="10000" required></label>
+            <label>Free trial (days)<input type="number" id="planTrial" min="0" max="90" required></label>
+            <div class="form-end"><button type="submit" class="btn-sm primary">Save settings</button></div>
+          </div>
+          <p class="muted small">A new price applies to the next payment. A new trial length applies to new sign-ups.</p>
+        </form>
+        <div class="tiles" id="subTiles"></div>
+        <div class="box"><h3>Active subscribers</h3><div class="table-wrap flat"><table class="tbl" id="activeTable"></table></div></div>
+        <div class="two">
+          <div class="box"><h3>Free trials ending in 3 days</h3><div class="table-wrap flat"><table class="tbl" id="trialTable"></table></div></div>
+          <div class="box"><h3>Plans ending in 5 days</h3><div class="table-wrap flat"><table class="tbl" id="renewTable"></table></div></div>
+        </div>
+        <div class="box"><h3>Payments</h3><p class="muted small" id="paySummary"></p><div class="table-wrap flat"><table class="tbl" id="paysTable"></table></div></div>
+      </section>
+
+      <!-- Recipe Management -->
+      <section id="tab-recipes" hidden>
+        <h1 class="adm-title">Recipe Management</h1>
+        <div class="toolbar">
+          <input type="search" id="recipeSearch" placeholder="Search recipes" aria-label="Search recipes">
+          <button type="button" class="btn-sm primary" id="newRecipe">Add recipe</button>
+        </div>
+        <div class="table-wrap"><table class="tbl" id="recipesTable"></table></div>
+      </section>
+
+      <!-- Ingredient Management -->
+      <section id="tab-ingredients" hidden>
+        <h1 class="adm-title">Ingredient Management</h1>
+        <div class="toolbar">
+          <input type="search" id="ingSearch" placeholder="Search in English, Malayalam or Manglish" aria-label="Search ingredients">
+          <button type="button" class="btn-sm primary" id="newIng">Add ingredient</button>
+        </div>
+        <div class="table-wrap"><table class="tbl" id="ingTable"></table></div>
+      </section>
+
+      <!-- AI Monitoring -->
+      <section id="tab-ai" hidden>
+        <h1 class="adm-title">AI Monitoring</h1>
+        <p class="muted" id="aiStatus"></p>
+        <div class="tiles" id="aiTiles"></div>
+        <div class="box"><h3>AI Chef requests, last 14 days</h3><div class="bars" id="aiBars"></div></div>
+        <div class="box"><h3>Recent requests</h3><div class="table-wrap flat"><table class="tbl" id="aiTable"></table></div></div>
+      </section>
+
+      <!-- Feedback Management -->
+      <section id="tab-feedback" hidden>
+        <h1 class="adm-title">Feedback Management</h1>
+        <div class="toolbar">
+          <p class="muted" id="fbSummary"></p>
+          <div class="filter" role="group" aria-label="Filter feedback" id="fbFilter">
+            <button type="button" class="f-btn on" data-status="all">All</button>
+            <button type="button" class="f-btn" data-status="new">New</button>
+            <button type="button" class="f-btn" data-status="in_progress">In progress</button>
+            <button type="button" class="f-btn" data-status="resolved">Resolved</button>
+          </div>
+        </div>
+        <div id="fbList"></div>
+      </section>
+
+      <!-- Reports -->
+      <section id="tab-reports" hidden>
+        <h1 class="adm-title">Reports</h1>
+        <form class="toolbar" id="reportForm">
+          <div class="range">
+            <label>From <input type="date" id="repFrom"></label>
+            <label>To <input type="date" id="repTo"></label>
+            <button type="submit" class="btn-sm primary">Show report</button>
+          </div>
+        </form>
+        <div class="tiles" id="repTiles"></div>
+        <div class="box"><h3>Revenue by day</h3><div class="bars" id="repBars"></div></div>
+        <div class="box">
+          <h3>Download as CSV (opens in Excel)</h3>
+          <div class="downloads" id="downloads">
+            <a class="btn-sm" data-kind="users">Users</a>
+            <a class="btn-sm" data-kind="payments">Payments</a>
+            <a class="btn-sm" data-kind="searches">Searches</a>
+            <a class="btn-sm" data-kind="ai">AI usage</a>
+            <a class="btn-sm" data-kind="feedback">Feedback</a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Recipe editor -->
+  <dialog id="recipeDlg" class="edit-dlg" aria-labelledby="recipeDlgTitle">
+    <button type="button" class="close-x" data-close aria-label="Close">×</button>
+    <form class="pad" id="recipeForm">
+      <h2 id="recipeDlgTitle">Add recipe</h2>
+      <div class="form-grid">
+        <label>Name (English)<input id="rName" required maxlength="100"></label>
+        <label>Name (Malayalam)<input id="rMl" maxlength="100" lang="ml"></label>
+        <label>Region<input id="rRegion" maxlength="40" value="Kerala"></label>
+        <label>Meal<input id="rMeal" maxlength="40" placeholder="Breakfast, Lunch / Dinner…"></label>
+        <label>Serves<input id="rServes" type="number" min="1" max="50" value="2"></label>
+        <label>Difficulty<select id="rLevel"><option>Easy</option><option>Medium</option><option>Involved</option></select></label>
+        <label>Prep (minutes)<input id="rPrep" type="number" min="0" max="600" value="10"></label>
+        <label>Cook (minutes)<input id="rCook" type="number" min="0" max="600" value="15"></label>
+      </div>
+      <h3>Ingredients</h3>
+      <p class="muted small">Use names from the ingredient list (any name works: English, Malayalam or Manglish). Kitchen basics like salt and oil can be listed too.</p>
+      <div id="rIngs" class="ing-rows"></div>
+      <button type="button" class="btn-sm" id="rAddIng">Add ingredient</button>
+      <h3>Steps</h3>
+      <textarea id="rSteps" rows="6" placeholder="One step per line"></textarea>
+      <div class="form-grid">
+        <label>Serve with<input id="rServe" maxlength="160"></label>
+        <label>Tip<input id="rTip" maxlength="300"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="rActive" checked> Show this recipe to users</label>
+      <p class="form-msg" id="rMsg" role="alert"></p>
+      <div class="acct-foot"><button type="submit" class="btn-sm primary">Save recipe</button></div>
+    </form>
+  </dialog>
+
+  <!-- Ingredient editor -->
+  <dialog id="ingDlg" class="edit-dlg" aria-labelledby="ingDlgTitle">
+    <button type="button" class="close-x" data-close aria-label="Close">×</button>
+    <form class="pad" id="ingForm">
+      <h2 id="ingDlgTitle">Add ingredient</h2>
+      <div class="form-grid">
+        <label>English name<input id="iName" required maxlength="60"></label>
+        <label>Malayalam<input id="iMl" required maxlength="60" lang="ml"></label>
+        <label>Manglish<input id="iMg" required maxlength="60" placeholder="e.g. Pacha mulaku"></label>
+      </div>
+      <label class="full">Other names people type (comma separated)<textarea id="iAliases" rows="2" placeholder="e.g. green chilli, pacha mulaku, hari mirch"></textarea></label>
+      <div class="checks-row">
+        <label class="check"><input type="checkbox" id="iStaple"> Kitchen basic (salt, oil, masalas)</label>
+        <label class="check"><input type="checkbox" id="iNonveg"> Non-veg</label>
+      </div>
+      <label class="full">Can be fully replaced by (ingredient keys, comma separated)<input id="iSubs" placeholder="e.g. onion"></label>
+      <label class="full">Swap ideas, one per line as <code>key: note</code><textarea id="iSwaps" rows="3" placeholder="onion: Use 1 big onion for about 8 shallots."></textarea></label>
+      <p class="form-msg" id="iMsg" role="alert"></p>
+      <div class="acct-foot"><button type="submit" class="btn-sm primary">Save ingredient</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="{% static 'js/admin.js' %}"></script>
+</body>
+</html>
