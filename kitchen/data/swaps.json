@@ -1,0 +1,286 @@
+{
+ "shallot": [
+  {
+   "key": "onion",
+   "note": "Use 1 big onion for about 8 shallots."
+  }
+ ],
+ "onion": [
+  {
+   "key": "shallot",
+   "note": "Use about 8 shallots for 1 big onion."
+  }
+ ],
+ "buttermilk": [
+  {
+   "key": "curd",
+   "note": "Whisk 1 cup curd with 2 cups water."
+  }
+ ],
+ "curd": [
+  {
+   "key": "buttermilk",
+   "note": "Use thick moru. Add a little extra."
+  },
+  {
+   "key": "lemon",
+   "note": "For sourness only: a squeeze of lemon."
+  }
+ ],
+ "kudampuli": [
+  {
+   "key": "tamarind",
+   "note": "A small lemon-sized ball of tamarind."
+  }
+ ],
+ "tamarind": [
+  {
+   "key": "kudampuli",
+   "note": "2 or 3 pieces of kudampuli."
+  },
+  {
+   "key": "tomato",
+   "note": "Gives a milder sourness."
+  },
+  {
+   "key": "lemon",
+   "note": "Add lemon juice at the end."
+  }
+ ],
+ "lemon": [
+  {
+   "key": "tamarind",
+   "note": "A little tamarind water."
+  }
+ ],
+ "tomato": [
+  {
+   "key": "tamarind",
+   "note": "For sourness in curries."
+  }
+ ],
+ "ghee": [
+  {
+   "key": "oil",
+   "note": "Oil works. The taste is lighter."
+  }
+ ],
+ "butter": [
+  {
+   "key": "ghee",
+   "note": "Use a little less ghee."
+  },
+  {
+   "key": "oil",
+   "note": "Oil works for frying."
+  }
+ ],
+ "green_chilli": [
+  {
+   "key": "chilli_powder",
+   "note": "About 1/2 tsp chilli powder for 2 green chillies."
+  },
+  {
+   "key": "pepper",
+   "note": "Pepper gives heat too."
+  }
+ ],
+ "dried_chilli": [
+  {
+   "key": "chilli_powder",
+   "note": "1/2 tsp chilli powder for 2 dried chillies."
+  }
+ ],
+ "garlic": [
+  {
+   "key": "asafoetida",
+   "note": "A pinch of kayam adds a similar flavour."
+  }
+ ],
+ "ginger": [
+  {
+   "key": "garlic",
+   "note": "Not the same taste, but adds flavour."
+  }
+ ],
+ "rice_flour": [
+  {
+   "key": "rava",
+   "note": "Rava gives a crisp coating."
+  },
+  {
+   "key": "maida",
+   "note": "Maida works in batters."
+  }
+ ],
+ "maida": [
+  {
+   "key": "atta",
+   "note": "Atta is heavier but healthier."
+  },
+  {
+   "key": "rice_flour",
+   "note": "For crisp fritters."
+  }
+ ],
+ "atta": [
+  {
+   "key": "maida",
+   "note": "Softer and lighter."
+  }
+ ],
+ "rava": [
+  {
+   "key": "aval",
+   "note": "Aval makes a quick upma-like dish."
+  }
+ ],
+ "raw_banana": [
+  {
+   "key": "potato",
+   "note": "Potato works in most stir fries."
+  },
+  {
+   "key": "yam",
+   "note": "Chena works in curries."
+  }
+ ],
+ "potato": [
+  {
+   "key": "raw_banana",
+   "note": "Ethakka works in stir fries and stews."
+  },
+  {
+   "key": "yam",
+   "note": "Chena works in curries."
+  }
+ ],
+ "yam": [
+  {
+   "key": "raw_banana",
+   "note": "Ethakka works in curries."
+  },
+  {
+   "key": "potato",
+   "note": "Potato works too."
+  }
+ ],
+ "tapioca": [
+  {
+   "key": "yam",
+   "note": "Chena can be cooked the same way."
+  },
+  {
+   "key": "potato",
+   "note": "Potato works for puzhukku."
+  }
+ ],
+ "beans": [
+  {
+   "key": "cabbage",
+   "note": "For thoran, cabbage works well."
+  },
+  {
+   "key": "carrot",
+   "note": "Carrot works in thoran."
+  }
+ ],
+ "cabbage": [
+  {
+   "key": "beans",
+   "note": "Beans thoran is just as good."
+  },
+  {
+   "key": "carrot",
+   "note": "Carrot thoran works."
+  }
+ ],
+ "carrot": [
+  {
+   "key": "beetroot",
+   "note": "Beetroot works in thoran."
+  },
+  {
+   "key": "beans",
+   "note": "Beans work in mixed dishes."
+  }
+ ],
+ "beetroot": [
+  {
+   "key": "carrot",
+   "note": "Carrot works in thoran."
+  }
+ ],
+ "spinach": [
+  {
+   "key": "cabbage",
+   "note": "Works for thoran."
+  }
+ ],
+ "fish": [
+  {
+   "key": "prawns",
+   "note": "Prawns work in most fish curries. Cook them for less time."
+  }
+ ],
+ "prawns": [
+  {
+   "key": "fish",
+   "note": "Any firm fish works."
+  }
+ ],
+ "milk": [
+  {
+   "key": "coconut",
+   "note": "Coconut milk works in payasam and stew."
+  }
+ ],
+ "coconut": [
+  {
+   "key": "milk",
+   "note": "For stew or payasam only: use milk instead of coconut milk."
+  }
+ ],
+ "jaggery": [
+  {
+   "key": "sugar",
+   "note": "Use the same amount of sugar."
+  }
+ ],
+ "sugar": [
+  {
+   "key": "jaggery",
+   "note": "Use a little more jaggery."
+  }
+ ],
+ "cashew": [
+  {
+   "key": "peanuts",
+   "note": "Roasted peanuts add the same crunch."
+  }
+ ],
+ "peanuts": [
+  {
+   "key": "cashew",
+   "note": "Cashews work the same way."
+  }
+ ],
+ "dal": [
+  {
+   "key": "green_gram",
+   "note": "Cherupayar takes longer to cook."
+  }
+ ],
+ "green_gram": [
+  {
+   "key": "dal",
+   "note": "Moong dal cooks faster."
+  }
+ ],
+ "kadala": [
+  {
+   "key": "green_gram",
+   "note": "Cherupayar curry is made the same way."
+  }
+ ]
+}

@@ -1,0 +1,1206 @@
+{
+ "INGREDIENTS": {
+  "onion": {
+   "name": "Onion",
+   "mg": "Savala",
+   "ml": "സവാള",
+   "aliases": [
+    "onion",
+    "big onion",
+    "savala",
+    "savaala",
+    "ulli",
+    "valiya ulli",
+    "pyaz",
+    "pyaaz",
+    "kanda",
+    "red onion"
+   ]
+  },
+  "shallot": {
+   "name": "Shallots",
+   "mg": "Cheriya ulli",
+   "ml": "ചെറിയ ഉള്ളി",
+   "aliases": [
+    "shallot",
+    "small onion",
+    "cheriya ulli",
+    "chuvanna ulli",
+    "sambar onion",
+    "pearl onion"
+   ],
+   "subs": [
+    "onion"
+   ]
+  },
+  "potato": {
+   "name": "Potato",
+   "mg": "Urulakizhangu",
+   "ml": "ഉരുളക്കിഴങ്ങ്",
+   "aliases": [
+    "potato",
+    "aloo",
+    "alu",
+    "urulakizhangu",
+    "urulakkizhangu",
+    "batata"
+   ]
+  },
+  "tomato": {
+   "name": "Tomato",
+   "mg": "Thakkali",
+   "ml": "തക്കാളി",
+   "aliases": [
+    "tomato",
+    "thakkali",
+    "tamatar"
+   ]
+  },
+  "green_chilli": {
+   "name": "Green chilli",
+   "mg": "Pacha mulaku",
+   "ml": "പച്ചമുളക്",
+   "aliases": [
+    "green chilli",
+    "green chili",
+    "pacha mulaku",
+    "pachamulaku",
+    "hari mirch",
+    "chilli",
+    "mirchi"
+   ]
+  },
+  "ginger": {
+   "name": "Ginger",
+   "mg": "Inji",
+   "ml": "ഇഞ്ചി",
+   "aliases": [
+    "ginger",
+    "inji",
+    "adrak",
+    "ginger garlic paste"
+   ]
+  },
+  "garlic": {
+   "name": "Garlic",
+   "mg": "Veluthulli",
+   "ml": "വെളുത്തുള്ളി",
+   "aliases": [
+    "garlic",
+    "veluthulli",
+    "lehsun",
+    "lahsun",
+    "poondu"
+   ]
+  },
+  "carrot": {
+   "name": "Carrot",
+   "mg": "Carrot",
+   "ml": "കാരറ്റ്",
+   "aliases": [
+    "carrot",
+    "gajar"
+   ]
+  },
+  "beans": {
+   "name": "Beans",
+   "mg": "Beans",
+   "ml": "ബീൻസ്",
+   "aliases": [
+    "beans",
+    "bean",
+    "french beans",
+    "green beans",
+    "long beans",
+    "achinga payar",
+    "payar"
+   ]
+  },
+  "cabbage": {
+   "name": "Cabbage",
+   "mg": "Cabbage",
+   "ml": "കാബേജ്",
+   "aliases": [
+    "cabbage",
+    "patta gobhi",
+    "band gobhi"
+   ]
+  },
+  "cauliflower": {
+   "name": "Cauliflower",
+   "mg": "Cauliflower",
+   "ml": "കോളിഫ്ലവർ",
+   "aliases": [
+    "cauliflower",
+    "gobi",
+    "phool gobhi"
+   ]
+  },
+  "capsicum": {
+   "name": "Capsicum",
+   "mg": "Capsicum",
+   "ml": "കാപ്സിക്കം",
+   "aliases": [
+    "capsicum",
+    "shimla mirch",
+    "bell pepper"
+   ]
+  },
+  "brinjal": {
+   "name": "Brinjal",
+   "mg": "Vazhuthananga",
+   "ml": "വഴുതനങ്ങ",
+   "aliases": [
+    "brinjal",
+    "eggplant",
+    "baingan",
+    "vazhuthananga"
+   ]
+  },
+  "ladies_finger": {
+   "name": "Ladies finger",
+   "mg": "Vendakka",
+   "ml": "വെണ്ടയ്ക്ക",
+   "aliases": [
+    "ladies finger",
+    "lady finger",
+    "okra",
+    "bhindi",
+    "vendakka"
+   ]
+  },
+  "drumstick": {
+   "name": "Drumstick",
+   "mg": "Muringakka",
+   "ml": "മുരിങ്ങക്കായ",
+   "aliases": [
+    "drumstick",
+    "muringakka",
+    "muringakaya",
+    "moringa"
+   ]
+  },
+  "raw_banana": {
+   "name": "Raw banana",
+   "mg": "Ethakka",
+   "ml": "ഏത്തക്കായ",
+   "aliases": [
+    "raw banana",
+    "ethakka",
+    "kaya",
+    "vazhakka",
+    "plantain",
+    "green banana",
+    "raw plantain"
+   ]
+  },
+  "banana": {
+   "name": "Banana",
+   "mg": "Pazham",
+   "ml": "പഴം",
+   "aliases": [
+    "banana",
+    "pazham",
+    "nendran",
+    "nendran banana",
+    "ethapazham",
+    "ripe banana",
+    "ripe nendran banana",
+    "poovan",
+    "robusta"
+   ]
+  },
+  "tapioca": {
+   "name": "Tapioca",
+   "mg": "Kappa",
+   "ml": "കപ്പ",
+   "aliases": [
+    "tapioca",
+    "kappa",
+    "cassava",
+    "maracheeni"
+   ]
+  },
+  "yam": {
+   "name": "Yam",
+   "mg": "Chena",
+   "ml": "ചേന",
+   "aliases": [
+    "yam",
+    "chena",
+    "elephant foot yam",
+    "suran"
+   ]
+  },
+  "pumpkin": {
+   "name": "Pumpkin",
+   "mg": "Mathanga",
+   "ml": "മത്തങ്ങ",
+   "aliases": [
+    "pumpkin",
+    "mathanga",
+    "kaddu",
+    "red pumpkin"
+   ]
+  },
+  "ash_gourd": {
+   "name": "Ash gourd",
+   "mg": "Kumbalanga",
+   "ml": "കുമ്പളങ്ങ",
+   "aliases": [
+    "ash gourd",
+    "kumbalanga",
+    "white pumpkin",
+    "petha"
+   ]
+  },
+  "cucumber": {
+   "name": "Cucumber",
+   "mg": "Vellarikka",
+   "ml": "വെള്ളരിക്ക",
+   "aliases": [
+    "cucumber",
+    "vellarikka",
+    "kakdi",
+    "kheera"
+   ]
+  },
+  "snake_gourd": {
+   "name": "Snake gourd",
+   "mg": "Padavalanga",
+   "ml": "പടവലങ്ങ",
+   "aliases": [
+    "snake gourd",
+    "padavalanga"
+   ]
+  },
+  "bitter_gourd": {
+   "name": "Bitter gourd",
+   "mg": "Pavakka",
+   "ml": "പാവയ്ക്ക",
+   "aliases": [
+    "bitter gourd",
+    "pavakka",
+    "karela"
+   ]
+  },
+  "spinach": {
+   "name": "Spinach",
+   "mg": "Cheera",
+   "ml": "ചീര",
+   "aliases": [
+    "spinach",
+    "cheera",
+    "palak",
+    "amaranth",
+    "red cheera"
+   ]
+  },
+  "peas": {
+   "name": "Green peas",
+   "mg": "Green peas",
+   "ml": "ഗ്രീൻ പീസ്",
+   "aliases": [
+    "green peas",
+    "peas",
+    "matar",
+    "mattar"
+   ]
+  },
+  "beetroot": {
+   "name": "Beetroot",
+   "mg": "Beetroot",
+   "ml": "ബീറ്റ്റൂട്ട്",
+   "aliases": [
+    "beetroot",
+    "beet"
+   ]
+  },
+  "mushroom": {
+   "name": "Mushroom",
+   "mg": "Koon",
+   "ml": "കൂൺ",
+   "aliases": [
+    "mushroom",
+    "koon"
+   ]
+  },
+  "coconut": {
+   "name": "Coconut",
+   "mg": "Thenga",
+   "ml": "തേങ്ങ",
+   "aliases": [
+    "coconut",
+    "thenga",
+    "grated coconut",
+    "coconut milk",
+    "thenga paal",
+    "thengapaal",
+    "coconut slices",
+    "coconut slice",
+    "thengakothu",
+    "nariyal"
+   ]
+  },
+  "raw_mango": {
+   "name": "Raw mango",
+   "mg": "Pacha manga",
+   "ml": "പച്ചമാങ്ങ",
+   "aliases": [
+    "raw mango",
+    "pacha manga",
+    "kairi",
+    "green mango"
+   ]
+  },
+  "mango": {
+   "name": "Mango",
+   "mg": "Mambazham",
+   "ml": "മാമ്പഴം",
+   "aliases": [
+    "mango",
+    "ripe mango",
+    "mambazham",
+    "manga"
+   ]
+  },
+  "jackfruit": {
+   "name": "Jackfruit",
+   "mg": "Chakka",
+   "ml": "ചക്ക",
+   "aliases": [
+    "jackfruit",
+    "chakka",
+    "kathal"
+   ]
+  },
+  "lemon": {
+   "name": "Lemon",
+   "mg": "Naranga",
+   "ml": "നാരങ്ങ",
+   "aliases": [
+    "lemon",
+    "lime",
+    "naranga",
+    "nimbu",
+    "lemon juice"
+   ]
+  },
+  "coriander": {
+   "name": "Coriander leaves",
+   "mg": "Malliyila",
+   "ml": "മല്ലിയില",
+   "aliases": [
+    "coriander leaves",
+    "coriander leaf",
+    "coriander",
+    "cilantro",
+    "malliyila",
+    "dhaniya",
+    "dhania"
+   ]
+  },
+  "mint": {
+   "name": "Mint leaves",
+   "mg": "Puthina",
+   "ml": "പുതിന",
+   "aliases": [
+    "mint",
+    "mint leaves",
+    "pudina",
+    "puthina"
+   ]
+  },
+  "egg": {
+   "name": "Egg",
+   "mg": "Mutta",
+   "ml": "മുട്ട",
+   "nonveg": true,
+   "aliases": [
+    "egg",
+    "mutta",
+    "anda",
+    "ande",
+    "kozhimutta",
+    "duck egg",
+    "tharavu mutta"
+   ]
+  },
+  "chicken": {
+   "name": "Chicken",
+   "mg": "Kozhi",
+   "ml": "ചിക്കൻ",
+   "nonveg": true,
+   "aliases": [
+    "chicken",
+    "kozhi",
+    "murgi",
+    "murga",
+    "country chicken",
+    "nadan kozhi",
+    "chicken breast"
+   ]
+  },
+  "fish": {
+   "name": "Fish",
+   "mg": "Meen",
+   "ml": "മീൻ",
+   "nonveg": true,
+   "aliases": [
+    "fish",
+    "meen",
+    "mathi",
+    "chaala",
+    "sardine",
+    "ayala",
+    "mackerel",
+    "neymeen",
+    "seer fish",
+    "karimeen",
+    "pearl spot",
+    "choora",
+    "tuna",
+    "pomfret",
+    "aavoli",
+    "tilapia",
+    "rohu",
+    "kingfish"
+   ]
+  },
+  "prawns": {
+   "name": "Prawns",
+   "mg": "Chemmeen",
+   "ml": "ചെമ്മീൻ",
+   "nonveg": true,
+   "aliases": [
+    "prawns",
+    "prawn",
+    "chemmeen",
+    "shrimp",
+    "jhinga"
+   ]
+  },
+  "beef": {
+   "name": "Beef",
+   "mg": "Beef",
+   "ml": "ബീഫ്",
+   "nonveg": true,
+   "aliases": [
+    "beef",
+    "pothirachi",
+    "beef meat"
+   ]
+  },
+  "mutton": {
+   "name": "Mutton",
+   "mg": "Mutton",
+   "ml": "മട്ടൺ",
+   "nonveg": true,
+   "aliases": [
+    "mutton",
+    "goat",
+    "goat meat",
+    "aattirachi",
+    "lamb"
+   ]
+  },
+  "pork": {
+   "name": "Pork",
+   "mg": "Panniyirachi",
+   "ml": "പന്നിയിറച്ചി",
+   "nonveg": true,
+   "aliases": [
+    "pork",
+    "panniyirachi"
+   ]
+  },
+  "dal": {
+   "name": "Dal",
+   "mg": "Parippu",
+   "ml": "പരിപ്പ്",
+   "aliases": [
+    "dal",
+    "dhal",
+    "parippu",
+    "toor dal",
+    "tuvar dal",
+    "arhar dal",
+    "sambar parippu",
+    "moong dal",
+    "cherupayar parippu",
+    "masoor dal"
+   ]
+  },
+  "green_gram": {
+   "name": "Green gram",
+   "mg": "Cherupayar",
+   "ml": "ചെറുപയർ",
+   "aliases": [
+    "green gram",
+    "cherupayar",
+    "moong",
+    "whole moong",
+    "mung"
+   ]
+  },
+  "kadala": {
+   "name": "Black chickpeas",
+   "mg": "Kadala",
+   "ml": "കടല",
+   "aliases": [
+    "kadala",
+    "black chickpeas",
+    "black chana",
+    "kala chana",
+    "chickpeas",
+    "chana",
+    "chole",
+    "kabuli chana",
+    "white chana"
+   ]
+  },
+  "rice": {
+   "name": "Rice",
+   "mg": "Ari",
+   "ml": "അരി",
+   "aliases": [
+    "rice",
+    "ari",
+    "matta rice",
+    "kerala rice",
+    "boiled rice",
+    "raw rice",
+    "basmati",
+    "basmati rice",
+    "kaima rice",
+    "jeerakasala",
+    "ponni",
+    "chawal",
+    "choru",
+    "chor",
+    "cooked rice",
+    "leftover rice"
+   ]
+  },
+  "rice_flour": {
+   "name": "Rice flour",
+   "mg": "Ari podi",
+   "ml": "അരിപ്പൊടി",
+   "aliases": [
+    "rice flour",
+    "ari podi",
+    "aripodi",
+    "puttu podi",
+    "idiyappam podi",
+    "appam podi"
+   ]
+  },
+  "atta": {
+   "name": "Wheat flour",
+   "mg": "Gothambu podi",
+   "ml": "ഗോതമ്പുപൊടി",
+   "aliases": [
+    "atta",
+    "wheat flour",
+    "gothambu podi",
+    "chapati flour",
+    "whole wheat flour"
+   ]
+  },
+  "maida": {
+   "name": "Maida",
+   "mg": "Maida",
+   "ml": "മൈദ",
+   "aliases": [
+    "maida",
+    "all purpose flour",
+    "plain flour"
+   ]
+  },
+  "rava": {
+   "name": "Sooji",
+   "mg": "Rava",
+   "ml": "റവ",
+   "aliases": [
+    "rava",
+    "sooji",
+    "suji",
+    "semolina",
+    "upma rava"
+   ]
+  },
+  "semiya": {
+   "name": "Semiya",
+   "mg": "Semiya",
+   "ml": "സേമിയ",
+   "aliases": [
+    "semiya",
+    "vermicelli",
+    "seviyan"
+   ]
+  },
+  "aval": {
+   "name": "Poha",
+   "mg": "Aval",
+   "ml": "അവൽ",
+   "aliases": [
+    "aval",
+    "avil",
+    "poha",
+    "beaten rice",
+    "flattened rice"
+   ]
+  },
+  "besan": {
+   "name": "Gram flour",
+   "mg": "Kadala maavu",
+   "ml": "കടലമാവ്",
+   "aliases": [
+    "besan",
+    "gram flour",
+    "kadala maavu",
+    "kadalamavu"
+   ]
+  },
+  "bread": {
+   "name": "Bread",
+   "mg": "Bread",
+   "ml": "ബ്രെഡ്",
+   "aliases": [
+    "bread",
+    "bread slices",
+    "pav"
+   ]
+  },
+  "dosa_batter": {
+   "name": "Dosa / idli batter",
+   "mg": "Dosa maavu",
+   "ml": "ദോശമാവ്",
+   "aliases": [
+    "dosa batter",
+    "idli batter",
+    "dosa maavu",
+    "maavu",
+    "batter"
+   ]
+  },
+  "milk": {
+   "name": "Milk",
+   "mg": "Paal",
+   "ml": "പാൽ",
+   "aliases": [
+    "milk",
+    "paal",
+    "pal",
+    "doodh"
+   ]
+  },
+  "curd": {
+   "name": "Curd",
+   "mg": "Thairu",
+   "ml": "തൈര്",
+   "aliases": [
+    "curd",
+    "thairu",
+    "dahi",
+    "yogurt",
+    "yoghurt"
+   ]
+  },
+  "buttermilk": {
+   "name": "Buttermilk",
+   "mg": "Moru",
+   "ml": "മോര്",
+   "aliases": [
+    "buttermilk",
+    "moru",
+    "mor",
+    "chaas"
+   ],
+   "subs": [
+    "curd"
+   ]
+  },
+  "butter": {
+   "name": "Butter",
+   "mg": "Venna",
+   "ml": "വെണ്ണ",
+   "aliases": [
+    "butter",
+    "venna",
+    "makhan"
+   ]
+  },
+  "paneer": {
+   "name": "Paneer",
+   "mg": "Paneer",
+   "ml": "പനീർ",
+   "aliases": [
+    "paneer",
+    "cottage cheese"
+   ]
+  },
+  "jaggery": {
+   "name": "Jaggery",
+   "mg": "Sharkara",
+   "ml": "ശർക്കര",
+   "aliases": [
+    "jaggery",
+    "sharkara",
+    "sarkara",
+    "gur"
+   ]
+  },
+  "cashew": {
+   "name": "Cashews",
+   "mg": "Andiparippu",
+   "ml": "കശുവണ്ടി",
+   "aliases": [
+    "cashew",
+    "cashews",
+    "cashew nuts",
+    "kashuvandi",
+    "andiparippu",
+    "kaju"
+   ]
+  },
+  "raisins": {
+   "name": "Raisins",
+   "mg": "Unakka munthiri",
+   "ml": "ഉണക്കമുന്തിരി",
+   "aliases": [
+    "raisins",
+    "raisin",
+    "kismis",
+    "kishmish",
+    "unakka munthiri"
+   ]
+  },
+  "peanuts": {
+   "name": "Peanuts",
+   "mg": "Kappalandi",
+   "ml": "കപ്പലണ്ടി",
+   "aliases": [
+    "peanuts",
+    "peanut",
+    "groundnut",
+    "groundnuts",
+    "kappalandi",
+    "nilakadala"
+   ]
+  },
+  "tamarind": {
+   "name": "Tamarind",
+   "mg": "Puli",
+   "ml": "പുളി",
+   "aliases": [
+    "tamarind",
+    "puli",
+    "imli",
+    "valanpuli"
+   ]
+  },
+  "kudampuli": {
+   "name": "Kudampuli",
+   "mg": "Kudampuli",
+   "ml": "കുടംപുളി",
+   "aliases": [
+    "kudampuli",
+    "malabar tamarind",
+    "fish tamarind",
+    "gamboge"
+   ],
+   "subs": [
+    "tamarind"
+   ]
+  },
+  "salt": {
+   "name": "Salt",
+   "mg": "Uppu",
+   "ml": "ഉപ്പ്",
+   "staple": true,
+   "aliases": [
+    "salt",
+    "uppu",
+    "namak"
+   ]
+  },
+  "oil": {
+   "name": "Oil",
+   "mg": "Enna",
+   "ml": "എണ്ണ",
+   "staple": true,
+   "aliases": [
+    "oil",
+    "coconut oil",
+    "velichenna",
+    "sunflower oil",
+    "refined oil",
+    "groundnut oil",
+    "vegetable oil",
+    "gingelly oil",
+    "nallenna",
+    "cooking oil"
+   ]
+  },
+  "water": {
+   "name": "Water",
+   "mg": "Vellam",
+   "ml": "വെള്ളം",
+   "staple": true,
+   "aliases": [
+    "water",
+    "hot water",
+    "warm water",
+    "vellam"
+   ]
+  },
+  "sugar": {
+   "name": "Sugar",
+   "mg": "Panchasara",
+   "ml": "പഞ്ചസാര",
+   "staple": true,
+   "aliases": [
+    "sugar",
+    "panchasara",
+    "cheeni"
+   ]
+  },
+  "ghee": {
+   "name": "Ghee",
+   "mg": "Neyyu",
+   "ml": "നെയ്യ്",
+   "staple": true,
+   "aliases": [
+    "ghee",
+    "neyyu",
+    "nei"
+   ]
+  },
+  "curry_leaves": {
+   "name": "Curry leaves",
+   "mg": "Kariveppila",
+   "ml": "കറിവേപ്പില",
+   "staple": true,
+   "aliases": [
+    "curry leaves",
+    "curry leaf",
+    "kariveppila",
+    "kadi patta"
+   ]
+  },
+  "mustard": {
+   "name": "Mustard seeds",
+   "mg": "Kaduku",
+   "ml": "കടുക്",
+   "staple": true,
+   "aliases": [
+    "mustard seeds",
+    "mustard",
+    "kadugu",
+    "rai"
+   ]
+  },
+  "turmeric": {
+   "name": "Turmeric powder",
+   "mg": "Manjal podi",
+   "ml": "മഞ്ഞൾപ്പൊടി",
+   "staple": true,
+   "aliases": [
+    "turmeric",
+    "turmeric powder",
+    "manjal",
+    "manjal podi",
+    "haldi"
+   ]
+  },
+  "chilli_powder": {
+   "name": "Chilli powder",
+   "mg": "Mulaku podi",
+   "ml": "മുളകുപൊടി",
+   "staple": true,
+   "aliases": [
+    "chilli powder",
+    "red chilli powder",
+    "kashmiri chilli powder",
+    "mulaku podi",
+    "lal mirch",
+    "chilli flakes"
+   ]
+  },
+  "coriander_powder": {
+   "name": "Coriander powder",
+   "mg": "Malli podi",
+   "ml": "മല്ലിപ്പൊടി",
+   "staple": true,
+   "aliases": [
+    "coriander powder",
+    "malli podi",
+    "dhania powder"
+   ]
+  },
+  "garam_masala": {
+   "name": "Garam masala",
+   "mg": "Garam masala",
+   "ml": "ഗരം മസാല",
+   "staple": true,
+   "aliases": [
+    "garam masala",
+    "chicken masala",
+    "meat masala",
+    "fish masala",
+    "sambar powder",
+    "rasam powder"
+   ]
+  },
+  "pepper": {
+   "name": "Pepper",
+   "mg": "Kurumulaku",
+   "ml": "കുരുമുളക്",
+   "staple": true,
+   "aliases": [
+    "pepper",
+    "black pepper",
+    "pepper powder",
+    "kurumulaku",
+    "kali mirch"
+   ]
+  },
+  "jeera": {
+   "name": "Jeera",
+   "mg": "Jeerakam",
+   "ml": "ജീരകം",
+   "staple": true,
+   "aliases": [
+    "jeera",
+    "jeerakam",
+    "cumin",
+    "cumin seeds",
+    "cumin powder"
+   ]
+  },
+  "fenugreek": {
+   "name": "Fenugreek",
+   "mg": "Uluva",
+   "ml": "ഉലുവ",
+   "staple": true,
+   "aliases": [
+    "uluva",
+    "fenugreek",
+    "fenugreek seeds",
+    "methi seeds"
+   ]
+  },
+  "dried_chilli": {
+   "name": "Dried red chilli",
+   "mg": "Vattal mulaku",
+   "ml": "വറ്റൽമുളക്",
+   "staple": true,
+   "aliases": [
+    "dried red chilli",
+    "dry red chilli",
+    "red chilli",
+    "vattal mulaku",
+    "kollamulaku"
+   ]
+  },
+  "asafoetida": {
+   "name": "Asafoetida",
+   "mg": "Kayam",
+   "ml": "കായം",
+   "staple": true,
+   "aliases": [
+    "kayam",
+    "asafoetida",
+    "hing"
+   ]
+  },
+  "whole_spices": {
+   "name": "Whole spices",
+   "mg": "Patta, grambu, elakka",
+   "ml": "പട്ട, ഗ്രാമ്പൂ, ഏലക്ക",
+   "staple": true,
+   "aliases": [
+    "cinnamon",
+    "karuvapatta",
+    "dalchini",
+    "cardamom",
+    "elakka",
+    "elaichi",
+    "cloves",
+    "clove",
+    "grambu",
+    "laung",
+    "bay leaf",
+    "fennel",
+    "perumjeerakam",
+    "saunf",
+    "whole spices"
+   ]
+  }
+ },
+ "FOREIGN": {
+  "mozzarella": "paneer",
+  "cheddar": "paneer",
+  "parmesan": "paneer",
+  "cheese": "paneer",
+  "feta": "paneer",
+  "cream cheese": "curd",
+  "sour cream": "curd",
+  "mayonnaise": "curd",
+  "tofu": "paneer",
+  "zucchini": "ash gourd (kumbalanga)",
+  "broccoli": "cauliflower",
+  "kale": "cheera",
+  "lettuce": "cabbage",
+  "asparagus": "beans",
+  "celery": "coriander leaves",
+  "leek": "onion",
+  "avocado": "",
+  "quinoa": "rice or rava",
+  "couscous": "rava",
+  "pasta": "semiya",
+  "spaghetti": "semiya",
+  "macaroni": "semiya",
+  "oats": "rava",
+  "olive oil": "coconut oil",
+  "oregano": "curry leaves",
+  "basil": "curry leaves",
+  "thyme": "curry leaves",
+  "rosemary": "curry leaves",
+  "parsley": "coriander leaves",
+  "bacon": "chicken",
+  "ham": "chicken",
+  "salami": "chicken",
+  "sausage": "chicken",
+  "turkey": "chicken",
+  "salmon": "fish",
+  "cod": "fish",
+  "tortilla": "chapati",
+  "soy sauce": "",
+  "chicken stock": "water",
+  "beef stock": "water",
+  "stock cube": "water",
+  "blueberry": "",
+  "strawberry": "",
+  "artichoke": "",
+  "wine": "",
+  "beer": "",
+  "rum": "",
+  "vodka": ""
+ },
+ "NON_FOOD": [
+  "soap",
+  "shampoo",
+  "detergent",
+  "washing powder",
+  "toothpaste",
+  "plastic",
+  "paper",
+  "stone",
+  "sand",
+  "glass",
+  "phone",
+  "mobile",
+  "pen",
+  "pencil",
+  "book",
+  "shoe",
+  "chair",
+  "table",
+  "petrol",
+  "diesel",
+  "kerosene",
+  "cement",
+  "wood",
+  "iron",
+  "metal",
+  "money",
+  "poison",
+  "phenyl",
+  "sanitizer",
+  "hand wash",
+  "brick",
+  "cloth",
+  "rubber",
+  "battery",
+  "medicine",
+  "tablet",
+  "paracetamol",
+  "charger",
+  "bucket",
+  "broom"
+ ],
+ "SPECIFIC_NAMES": {
+  "coconut milk": {
+   "ml": "തേങ്ങാപ്പാൽ",
+   "mg": "Thenga paal",
+   "en": "coconut milk"
+  },
+  "thick coconut milk": {
+   "ml": "തേങ്ങയുടെ ഒന്നാം പാൽ",
+   "mg": "Onnam paal",
+   "en": "thick coconut milk"
+  },
+  "grated coconut": {
+   "ml": "ചിരകിയ തേങ്ങ",
+   "mg": "Chirakiya thenga",
+   "en": "grated coconut"
+  },
+  "coconut slices": {
+   "ml": "തേങ്ങാക്കൊത്ത്",
+   "mg": "Thengakothu",
+   "en": "coconut slices"
+  },
+  "coconut oil": {
+   "ml": "വെളിച്ചെണ്ണ",
+   "mg": "Velichenna",
+   "en": "coconut oil"
+  },
+  "kashmiri chilli powder": {
+   "ml": "കാശ്മീരി മുളകുപൊടി",
+   "mg": "Kashmiri mulaku podi",
+   "en": "Kashmiri chilli powder"
+  },
+  "chilli flakes": {
+   "ml": "മുളക് ചതച്ചത്",
+   "mg": "Mulaku chathachathu",
+   "en": "chilli flakes"
+  },
+  "pepper powder": {
+   "ml": "കുരുമുളകുപൊടി",
+   "mg": "Kurumulaku podi",
+   "en": "pepper powder"
+  },
+  "cooked rice": {
+   "ml": "ചോറ്",
+   "mg": "Choru",
+   "en": "cooked rice"
+  },
+  "basmati rice": {
+   "ml": "ബസ്മതി അരി",
+   "mg": "Basmati ari",
+   "en": "basmati rice"
+  },
+  "toor dal": {
+   "ml": "തുവരപ്പരിപ്പ്",
+   "mg": "Thuvara parippu",
+   "en": "toor dal"
+  },
+  "ripe banana": {
+   "ml": "ഏത്തപ്പഴം",
+   "mg": "Ethapazham",
+   "en": "ripe banana"
+  },
+  "jeera": {
+   "ml": "ജീരകം",
+   "mg": "Jeerakam",
+   "en": "cumin"
+  },
+  "eggs": {
+   "ml": "മുട്ട",
+   "mg": "Mutta",
+   "en": "eggs"
+  }
+ }
+}
