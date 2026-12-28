@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "api/index.py": { "maxDuration": 30 }
+  },
+  "redirects": [
+    { "source": "/kitchen/:path*", "destination": "/", "permanent": false },
+    { "source": "/adukala/:path*", "destination": "/", "permanent": false },
+    { "source": "/templates/:path*", "destination": "/", "permanent": false },
+    { "source": "/(manage.py|requirements.txt|README.md|vercel.json|db.sqlite3|.env.example)", "destination": "/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/api/index" }
+  ]
+}
