@@ -58,6 +58,8 @@ On your laptop the data is kept in `db.sqlite3`. Delete that file and run `pytho
 
 To switch on the AI Chef, copy `.env.example` to `.env` and paste your Gemini key from https://aistudio.google.com/apikey
 
+Live version: https://adukala-chi.vercel.app
+
 Run the tests with:
 ```
 python manage.py test
