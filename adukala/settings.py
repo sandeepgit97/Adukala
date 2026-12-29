@@ -103,5 +103,8 @@ TRIAL_DAYS = int(os.environ.get("TRIAL_DAYS", 7))
 PLAN_PRICE = int(os.environ.get("PLAN_PRICE", 100))   # rupees per month
 PLAN_DAYS = 30
 # usernames that become admins when they sign up or log in (comma separated)
-# On your laptop the default is "admin". On the live site set ADMIN_USERNAME yourself.
-ADMIN_USERNAMES = {u.strip().lower() for u in os.environ.get("ADMIN_USERNAME", "admin" if DEBUG else "").split(",") if u.strip()}
+# The one admin account. It signs in only at /admin-panel/, never through the normal app login.
+# On the live site set ADMIN_USERNAME and ADMIN_PASSWORD in Vercel (ADMIN_PASSWORD as a secret).
+# On your laptop the defaults below are used unless you set them in .env.
+ADMIN_USERNAME = (os.environ.get("ADMIN_USERNAME") or "adukala").split(",")[0].strip().lower()
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD") or ("adukala-local" if DEBUG else "")
