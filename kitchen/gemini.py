@@ -12,7 +12,12 @@ import re
 
 import requests
 
-FALLBACK_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash"]
+# Tried in order until one answers. The "latest" aliases follow Google's current Flash models,
+# and the named ones are free-tier models as of late 2026. Set GEMINI_MODEL to put one first.
+FALLBACK_MODELS = [
+    "gemini-flash-latest", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-flash-lite-latest",
+    "gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite",
+]
 SAFETY = [{"category": c, "threshold": "BLOCK_LOW_AND_ABOVE"} for c in (
     "HARM_CATEGORY_HARASSMENT", "HARM_CATEGORY_HATE_SPEECH",
     "HARM_CATEGORY_SEXUALLY_EXPLICIT", "HARM_CATEGORY_DANGEROUS_CONTENT")]
@@ -88,7 +93,7 @@ def call_gemini(prompt):
             body["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
         try:
             res = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                                json=body, headers={"x-goog-api-key": key}, timeout=25)
+                                json=body, headers={"x-goog-api-key": key}, timeout=20)
         except requests.RequestException:
             raise ChefError("Couldn't reach the AI service. Try again.")
         if res.status_code in (400, 403):
@@ -100,6 +105,10 @@ def call_gemini(prompt):
             last = f"{model}: not found"
             continue
         if res.status_code == 429:
+            # "limit: 0" means this model isn't in the free tier at all, so try the next one
+            if re.search(r"limit:\s*0\b|free_tier|not available", res.text, re.I) and model != models[-1]:
+                last = f"{model}: not on free tier"
+                continue
             raise ChefError("The free AI limit is used up for now. Try again in a minute.", 429)
         if not res.ok:
             raise ChefError(f"AI service error {res.status_code}")
