@@ -72,7 +72,7 @@ python manage.py test
 3. **Add the database.** In the Vercel project open *Storage > Create Database > Neon* (free) and connect it. Vercel adds `DATABASE_URL` for you. The tables are created automatically the first time the site starts.
 4. **Add settings.** Under *Settings > Environment Variables* add:
    - `DJANGO_SECRET_KEY`: any long random text, e.g. 50 random letters and numbers
-   - `ADMIN_USERNAME`: the username you'll sign up with to become admin, e.g. `sandeep`
+   - `ADMIN_USERNAME`: the username you'll sign up with to become admin, e.g. `sandeep`. List several with commas, e.g. `admin,sandeep`. They get admin rights the next time they log in.
    - `GEMINI_API_KEY`: your free Gemini key
    - The price and trial length can be changed later in *Admin panel > Subscription Management*.
 5. **Redeploy.** Open *Deployments*, click the three dots on the latest one and choose *Redeploy*.
