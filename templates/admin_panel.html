@@ -18,8 +18,9 @@
       <a class="brand" href="/">Adukala AI</a>
       <span class="admin-tag">Admin</span>
       <div class="user-box">
-        <a class="btn-sm" href="/django-admin/">Django admin</a>
+        <a class="btn-sm" href="/django-admin/" id="djangoLink" hidden>Django admin</a>
         <a class="btn-sm" href="/">Back to app</a>
+        <button type="button" class="btn-sm" id="adminLogout" hidden>Log out</button>
       </div>
     </div>
   </header>
@@ -38,6 +39,18 @@
 
     <main class="admin" id="main">
       <p class="muted" id="loading">Loading…</p>
+
+      <!-- Admin login: separate from the app's user login -->
+      <section id="adminLogin" class="admin-login" hidden>
+        <form class="box login-card" id="adminLoginForm" autocomplete="on">
+          <h1 class="adm-title">Admin login</h1>
+          <p class="muted small">For the Adukala AI admin only. App users log in on the main page.</p>
+          <label>Username<input id="adminUser" name="username" autocomplete="username" required maxlength="40"></label>
+          <label>Password<input id="adminPass" name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+          <p class="form-msg" id="adminLoginMsg" role="alert"></p>
+          <button type="submit" class="btn-sm primary" id="adminLoginBtn">Log in</button>
+        </form>
+      </section>
 
       <!-- Dashboard -->
       <section id="tab-dashboard" hidden>
