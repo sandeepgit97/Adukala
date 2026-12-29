@@ -87,7 +87,6 @@ function userOps(u) {
     ["reset_trial", "Restart free trial"],
     u.status === "trial" ? ["end_trial", "End trial now"] : null,
     u.is_blocked ? ["unblock", "Unblock"] : ["block", "Block"],
-    u.is_admin ? ["remove_admin", "Remove admin"] : ["make_admin", "Make admin"],
     ["delete", "Delete user"],
   ].filter(Boolean);
 }
@@ -386,11 +385,45 @@ const debounce = (fn) => { let t; return () => { clearTimeout(t); t = setTimeout
     d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
   });
 
+  const openPanel = () => {
+    $("adminLogin").hidden = true;
+    $("nav").hidden = false;
+    $("adminLogout").hidden = false;
+    $("djangoLink").hidden = false;
+    show("dashboard");
+  };
+  const showLogin = () => {
+    $("nav").hidden = true;
+    $("adminLogout").hidden = true;
+    $("djangoLink").hidden = true;
+    for (const t of Object.keys(loaders)) $("tab-" + t).hidden = true;
+    $("adminLogin").hidden = false;
+    $("adminUser").focus();
+  };
+  $("adminLoginForm").onsubmit = async (e) => {
+    e.preventDefault();
+    $("adminLoginMsg").textContent = "";
+    $("adminLoginBtn").disabled = true;
+    try {
+      await api("login", { username: $("adminUser").value, password: $("adminPass").value });
+      $("adminPass").value = "";
+      openPanel();
+    } catch (err) {
+      $("adminLoginMsg").textContent = err.message;
+    } finally {
+      $("adminLoginBtn").disabled = false;
+    }
+  };
+  $("adminLogout").onclick = async () => {
+    await fetch("/api/auth/logout", { method: "POST", headers: { "X-CSRFToken": csrf() } });
+    showLogin();
+  };
+
   api("stats")
-    .then(() => { $("loading").remove(); $("nav").hidden = false; show("dashboard"); })
+    .then(() => { $("loading").remove(); openPanel(); })
     .catch((err) => {
-      $("loading").innerHTML = err.status === 401
-        ? `Please <a href="/">log in</a> with your admin account first.`
-        : err.status === 403 ? `This page is for admins only. <a href="/">Back to the app</a>.` : esc(err.message);
+      $("loading").remove();
+      if (err.status === 401 || err.status === 403) showLogin();
+      else { $("main").insertAdjacentHTML("afterbegin", `<p class="muted">${esc(err.message)}</p>`); }
     });
 }
