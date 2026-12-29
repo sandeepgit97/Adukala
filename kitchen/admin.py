@@ -48,3 +48,13 @@ class AiLogAdmin(admin.ModelAdmin):
 
 for model in (Search, KitchenItem, Favourite, RecipeHistory, RecipeCustomization, ShoppingItem, MealPlan, SiteSetting):
     admin.site.register(model)
+
+
+# Django's built-in admin site follows the same rule as the admin panel:
+# only the one admin account, signed in through /admin-panel/, can open it.
+def _only_the_admin(request):
+    from .views import is_admin_request
+    return is_admin_request(request)
+
+
+admin.site.has_permission = _only_the_admin

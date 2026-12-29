@@ -58,6 +58,7 @@ urlpatterns = [
     path("api/pay/history", views.history),
 
     # admin panel
+    path("api/admin/login", views.admin_login),
     path("api/admin/stats", A.stats),
     path("api/admin/users", A.users),
     path("api/admin/update", A.update_user),

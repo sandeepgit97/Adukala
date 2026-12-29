@@ -7,11 +7,22 @@ from datetime import timedelta
 from unittest import mock
 
 from django.contrib.auth.models import User
-from django.test import Client, TestCase
+from django.core.cache import cache
+from django.test import Client, TestCase, override_settings
 from django.utils import timezone
 
 from . import engine as E
 from .models import AiLog, Feedback, Ingredient, Payment, Recipe, Search
+
+ADMIN = {"username": "adukala", "password": "Test-Admin-Pass-9"}
+
+
+def admin_client():
+    cache.clear()
+    c = Client()
+    r = c.post("/api/admin/login", json.dumps(ADMIN), content_type="application/json")
+    assert r.status_code == 200, r.content
+    return c
 
 
 class EngineTests(TestCase):
@@ -150,9 +161,10 @@ class ApiTests(TestCase):
         self.signup("meera", other)
         self.assertEqual(self.post("/api/pay/confirm", {"orderId": order}, other).status_code, 404)
 
+    @override_settings(ADMIN_USERNAME=ADMIN["username"], ADMIN_PASSWORD=ADMIN["password"])
     def test_admin(self):
-        admin = Client()
-        self.assertTrue(self.signup("admin", admin).json()["user"]["isAdmin"])   # ADMIN_USERNAME defaults to "admin" locally
+        admin = admin_client()
+        self.assertTrue(admin.get("/api/auth/me").json()["user"]["isAdmin"])
         self.signup("anu_k")
         self.assertEqual(self.c.get("/api/admin/stats").status_code, 403)           # normal users can't see it
         stats = admin.get("/api/admin/stats").json()
@@ -162,7 +174,7 @@ class ApiTests(TestCase):
         anu = User.objects.get(username="anu_k")
         self.assertEqual(self.post("/api/admin/update", {"userId": anu.id, "op": "block"}, admin).json(), {"ok": True})
         self.assertEqual(self.post("/api/search", {"items": ["egg"]}).status_code, 403)
-        self.assertEqual(self.post("/api/admin/update", {"userId": User.objects.get(username="admin").id, "op": "block"}, admin).status_code, 400)
+        self.assertEqual(self.post("/api/admin/update", {"userId": User.objects.get(username="adukala").id, "op": "block"}, admin).status_code, 400)
         self.post("/api/admin/update", {"userId": anu.id, "op": "unblock"}, admin)
         self.post("/api/admin/update", {"userId": anu.id, "op": "extend"}, admin)
         users = {u["username"]: u for u in admin.get("/api/admin/users").json()["users"]}
@@ -260,10 +272,11 @@ class FeatureTests(TestCase):
         self.assertEqual(mine[0]["rating"], 5)
 
 
+@override_settings(ADMIN_USERNAME=ADMIN["username"], ADMIN_PASSWORD=ADMIN["password"])
 class AdminFeatureTests(TestCase):
     def setUp(self):
-        self.admin = Client()
-        self.post("/api/auth/signup", {"username": "admin", "password": "secret12"}, self.admin)
+        cache.clear()
+        self.admin = admin_client()
         self.user = Client()
         self.post("/api/auth/signup", {"username": "anu", "password": "secret12"}, self.user)
 
@@ -305,8 +318,57 @@ class AdminFeatureTests(TestCase):
         ai = self.admin.get("/api/admin/ai").json()
         self.assertEqual(ai["summary"]["successRate"], 0)
         rep = self.admin.get("/api/admin/report").json()
-        self.assertEqual(rep["summary"]["newUsers"], 2)
+        self.assertEqual(rep["summary"]["newUsers"], 2)         # the admin account and anu
         self.assertEqual(len(rep["revenueByDay"]), 30)
         csv_text = self.admin.get("/api/admin/export/users").content.decode("utf-8-sig")
         self.assertEqual(len(csv_text.strip().splitlines()), 3)
         self.assertEqual(self.admin.get("/api/admin/export/nope").status_code, 404)
+
+
+@override_settings(ADMIN_USERNAME=ADMIN["username"], ADMIN_PASSWORD=ADMIN["password"])
+class AdminLoginTests(TestCase):
+    """Only the one admin, with the right password, through the admin login, gets in."""
+
+    def setUp(self):
+        cache.clear()
+
+    def post(self, c, url, data):
+        return c.post(url, json.dumps(data), content_type="application/json")
+
+    def test_wrong_password_and_lockout(self):
+        c = Client()
+        self.assertEqual(self.post(c, "/api/admin/login", {"username": "adukala", "password": "nope"}).status_code, 401)
+        self.assertEqual(self.post(c, "/api/admin/login", {"username": "someone", "password": ADMIN["password"]}).status_code, 401)
+        for _ in range(3):
+            self.post(c, "/api/admin/login", {"username": "adukala", "password": "nope"})
+        # 5 wrong tries: even the right password waits now
+        self.assertEqual(self.post(c, "/api/admin/login", ADMIN).status_code, 429)
+
+    def test_admin_name_cant_be_taken_or_used_in_the_app(self):
+        c = Client()
+        for name in ("adukala", "admin"):
+            r = self.post(c, "/api/auth/signup", {"username": name, "password": "secret12"})
+            self.assertEqual(r.status_code, 409, name)
+        admin_client()
+        # the admin account has no password for the normal login
+        self.assertEqual(self.post(c, "/api/auth/login", ADMIN).status_code, 401)
+
+    def test_no_one_else_is_admin(self):
+        u = Client()
+        self.post(u, "/api/auth/signup", {"username": "meera", "password": "secret12"})
+        meera = User.objects.get(username="meera")
+        meera.is_staff = meera.is_superuser = True     # even if someone flips the flag by hand
+        meera.save()
+        self.assertEqual(u.get("/api/admin/stats").status_code, 403)
+        self.assertEqual(u.get("/django-admin/").status_code, 302)   # sent to the login form, no access
+        admin = admin_client()
+        meera.refresh_from_db()
+        self.assertFalse(meera.is_staff)                 # admin login removes any other admin
+        self.assertEqual(admin.get("/api/admin/stats").status_code, 200)
+        self.assertEqual(admin.get("/django-admin/").status_code, 200)
+        r = self.post(admin, "/api/admin/update", {"userId": meera.id, "op": "make_admin"})
+        self.assertEqual(r.status_code, 400)
+
+    @override_settings(ADMIN_PASSWORD="")
+    def test_not_set_up(self):
+        self.assertEqual(self.post(Client(), "/api/admin/login", {"username": "adukala", "password": ""}).status_code, 503)

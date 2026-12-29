@@ -146,8 +146,7 @@ def update_user(request):
     elif op in ("block", "unblock"):
         p.is_blocked = op == "block"
     elif op in ("make_admin", "remove_admin"):
-        target.is_staff = target.is_superuser = op == "make_admin"
-        target.save(update_fields=["is_staff", "is_superuser"])
+        return err("There is only one admin account.", 400)
     elif op == "delete":
         target.delete()
         return JsonResponse({"ok": True})

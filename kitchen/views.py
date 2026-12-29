@@ -15,6 +15,8 @@ from datetime import timedelta
 from functools import wraps
 
 from django.conf import settings
+from django.core.cache import cache
+from django.utils.crypto import constant_time_compare
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.models import User
 from django.db import transaction
@@ -71,7 +73,7 @@ def user_json(user):
     days_left = max(0, -(-(end - timezone.now()).total_seconds() // 86400)) if end else 0
     return {
         "id": user.id, "username": user.username, "name": user.first_name or user.username,
-        "isAdmin": user.is_staff, "status": status,
+        "isAdmin": is_admin_user(user), "status": status,
         "trialEndsAt": p.trial_ends_at, "planEndsAt": p.plan_ends_at, "daysLeft": int(days_left),
         "price": plan.plan_price, "trialDays": plan.trial_days,
     }
@@ -89,7 +91,7 @@ def api_user(paid=False, admin=False):
             p = user.profile
             if p.is_blocked:
                 return err("This account is blocked. Contact the admin.", 403)
-            if admin and not user.is_staff:
+            if admin and not is_admin_request(request):
                 return err("Admins only.", 403)
             if paid and not p.can_use_app():
                 return err("Your free trial has ended. Subscribe to keep cooking.", 402, code="subscribe")
@@ -98,10 +100,17 @@ def api_user(paid=False, admin=False):
     return wrap
 
 
-def make_admin_if_listed(user):
-    if user.username.lower() in settings.ADMIN_USERNAMES and not user.is_staff:
-        user.is_staff = user.is_superuser = True
-        user.save(update_fields=["is_staff", "is_superuser"])
+RESERVED_USERNAMES = {"admin", "administrator", "root", "superuser", "staff", "support"}
+
+
+def is_admin_user(user):
+    """The single admin account: the configured username, marked as staff."""
+    return bool(user.is_authenticated and user.is_staff and user.username == settings.ADMIN_USERNAME)
+
+
+def is_admin_request(request):
+    """Admin rights need the admin account AND a session that came through the admin login page."""
+    return is_admin_user(request.user) and request.session.get("admin_ok") is True
 
 
 def expiring_keys(user, days=3):
@@ -139,12 +148,13 @@ def signup(request):
     password = str(data.get("password", ""))
     if not USERNAME_RE.match(username):
         return err("Username: 3 to 20 letters, numbers or _ only.", 400)
+    if username == settings.ADMIN_USERNAME or username in RESERVED_USERNAMES:
+        return err("That username is taken. Try another.", 409)
     if len(password) < 6:
         return err("Password must be at least 6 characters.", 400)
     if User.objects.filter(username=username).exists():
         return err("That username is taken. Try another.", 409)
     user = User.objects.create_user(username=username, password=password, first_name=name)
-    make_admin_if_listed(user)
     login(request, user)
     return JsonResponse({"user": user_json(user)})
 
@@ -153,13 +163,52 @@ def signup(request):
 def login_view(request):
     data = body(request)
     username = str(data.get("username", "")).strip().lower()
+    if username == settings.ADMIN_USERNAME:
+        return err("Wrong username or password.", 401)   # the admin signs in only at /admin-panel/
     user = authenticate(request, username=username, password=str(data.get("password", "")))
-    if user is None:
+    if user is None or user.is_staff:
         return err("Wrong username or password.", 401)
     if user.profile.is_blocked:
         return err("This account is blocked. Contact the admin.", 403)
-    make_admin_if_listed(user)
     login(request, user)
+    return JsonResponse({"user": user_json(user)})
+
+
+def _login_attempts_key(request):
+    ip = (request.META.get("HTTP_X_FORWARDED_FOR") or request.META.get("REMOTE_ADDR") or "?").split(",")[0].strip()
+    return "admin-login-fails:" + ip
+
+
+@require_POST
+def admin_login(request):
+    """The only way into the admin panel. Checks the username and password set in the environment."""
+    key = _login_attempts_key(request)
+    fails = cache.get(key, 0)
+    if fails >= 5:
+        return err("Too many wrong tries. Wait 15 minutes and try again.", 429)
+    data = body(request)
+    username = str(data.get("username", "")).strip().lower()
+    password = str(data.get("password", ""))
+    ok = bool(settings.ADMIN_PASSWORD) and constant_time_compare(username, settings.ADMIN_USERNAME) \
+        and constant_time_compare(password, settings.ADMIN_PASSWORD)
+    if not ok:
+        cache.set(key, fails + 1, 15 * 60)
+        time.sleep(0.5)
+        if not settings.ADMIN_PASSWORD:
+            return err("Admin login isn't set up yet. Add ADMIN_PASSWORD in the settings.", 503)
+        return err("Wrong admin username or password.", 401)
+    cache.delete(key)
+    user, _ = User.objects.get_or_create(username=settings.ADMIN_USERNAME, defaults={"first_name": "Admin"})
+    user.set_unusable_password()          # this account can't use the normal login at all
+    user.is_staff = user.is_superuser = user.is_active = True
+    user.save()
+    if user.profile.is_blocked:
+        user.profile.is_blocked = False
+        user.profile.save(update_fields=["is_blocked"])
+    # Only one admin: nobody else keeps admin rights
+    User.objects.filter(is_staff=True).exclude(pk=user.pk).update(is_staff=False, is_superuser=False)
+    login(request, user)
+    request.session["admin_ok"] = True
     return JsonResponse({"user": user_json(user)})
 
 
