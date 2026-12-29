@@ -26,9 +26,9 @@ The modules below match the project abstract.
 - **Ingredient Substitution**: onion for shallots is accepted automatically. For other missing items the recipe suggests a swap, for example potato for raw banana or tamarind for kudampuli.
 
 **Admin modules** (`/admin-panel/`)
-- **Login**: the same login. Only admin accounts can open the panel.
+- **Login**: a separate admin login at `/admin-panel/`. There is exactly one admin account, set by `ADMIN_USERNAME` and `ADMIN_PASSWORD`.
 - **Dashboard**: users, paying subscribers, revenue, searches, AI requests, new feedback, a sign-up chart and the most searched items.
-- **User Management**: search and filter. Add 30 days, cancel a plan, restart or end a trial, block, make admin or delete.
+- **User Management**: search and filter. Add 30 days, cancel a plan, restart or end a trial, block or delete.
 - **Subscription Management**: change the monthly price and trial length, see active subscribers, trials ending soon, plans due for renewal and all payments.
 - **Recipe Management**: add, edit, hide or delete recipes. Unknown ingredients are flagged. Changes reach users straight away.
 - **Ingredient Management**: add or edit ingredients with Malayalam and Manglish names, other names people type, and swap ideas.
@@ -36,7 +36,7 @@ The modules below match the project abstract.
 - **Feedback Management**: filter by status, reply and mark as resolved.
 - **Reports**: totals for any date range, revenue by day, and CSV downloads (users, payments, searches, AI usage, feedback) that open in Excel.
 
-`/django-admin/` is Django's built-in admin site, with every table.
+`/django-admin/` is Django's built-in admin site, with every table. It opens only for the admin after logging in at `/admin-panel/`.
 
 **Payments are in test mode.** "Pay ₹100" succeeds, "Simulate a failed payment" fails, and no real money moves. To take real money later, replace `checkout()` and `confirm()` in `kitchen/views.py` with Razorpay.
 
@@ -52,7 +52,7 @@ You need Python 3.10 or newer.
    python manage.py migrate
    python manage.py runserver
    ```
-4. Open http://127.0.0.1:8000 and create an account with the username **admin**. That account gets the admin panel at http://127.0.0.1:8000/admin-panel/
+4. Open http://127.0.0.1:8000 to use the app. The admin panel has its own login at http://127.0.0.1:8000/admin-panel/ (on your laptop: username `adukala`, password `adukala-local`, unless you set others in `.env`).
 
 On your laptop the data is kept in `db.sqlite3`. Delete that file and run `python manage.py migrate` again to start fresh.
 
@@ -72,11 +72,12 @@ python manage.py test
 3. **Add the database.** In the Vercel project open *Storage > Create Database > Neon* (free) and connect it. Vercel adds `DATABASE_URL` for you. The tables are created automatically the first time the site starts.
 4. **Add settings.** Under *Settings > Environment Variables* add:
    - `DJANGO_SECRET_KEY`: any long random text, e.g. 50 random letters and numbers
-   - `ADMIN_USERNAME`: the username you'll sign up with to become admin, e.g. `sandeep`. List several with commas, e.g. `admin,sandeep`. They get admin rights the next time they log in.
+   - `ADMIN_USERNAME`: the admin's username, e.g. `adukala`
+   - `ADMIN_PASSWORD`: the admin's password (choose *Secret*). The admin signs in only at `/admin-panel/`. Nobody can sign up with that username, and no other account can be made admin.
    - `GEMINI_API_KEY`: your free Gemini key
    - The price and trial length can be changed later in *Admin panel > Subscription Management*.
 5. **Redeploy.** Open *Deployments*, click the three dots on the latest one and choose *Redeploy*.
-6. Open your `.vercel.app` link and sign up with your admin username.
+6. Open your `.vercel.app` link. The admin panel is at `/admin-panel/`.
 
 ## Project structure
 
